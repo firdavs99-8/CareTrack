@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareTrack Clinic – Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Login sahifasi -->
+  <div class="login-page">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <span class="logo-icon">🏥</span>
+        <h1>CareTrack Clinic</h1>
+        <p>Medical Records Management System</p>
+      </div>
+
+      <!-- Login hint (namuna ma'lumotlar) -->
+      <div class="login-hint">
+        <strong>Admin:</strong> admin / admin123<br>
+        <strong>Clinician:</strong> clinician / clinic123
+      </div>
+
+      <!-- Xato xabari (initially hidden) -->
+      <div class="login-error" id="login-error">
+        ❌ Username yoki password noto'g'ri!
+      </div>
+
+      <!-- Login forma -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="username kiriting"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="password kiriting"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button class="btn-login" id="login-btn" onclick="handleLogin()">
+        🔐 Kirish
+      </button>
+
+    </div>
+  </div>
+
+  <!-- auth.js skripti -->
+  <script src="js/auth.js"></script>
+
+  <script>
+    // Agar allaqachon login qilingan bo'lsa – dashboardga yo'naltirish
+    if (getCurrentUser()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    // Login tugmasini bosganda
+    function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorEl  = document.getElementById('login-error');
+
+      // Bo'sh maydonlar tekshirish
+      if (!username || !password) {
+        errorEl.textContent = '⚠️ Iltimos, barcha maydonlarni to\'ldiring!';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      // Login funksiyasini chaqirish (auth.js dan)
+      const success = login(username, password);
+
+      if (success) {
+        // Muvaffaqiyatli – dashboard ga yo'naltirish
+        window.location.href = 'dashboard.html';
+      } else {
+        // Xato – error xabarini ko'rsatish
+        errorEl.textContent = '❌ Username yoki password noto\'g\'ri!';
+        errorEl.style.display = 'block';
+      }
+    }
+
+    // Enter tugmasini bosib ham login qilish
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Profili – CareTrack Clinic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn">☰</button>
+
+  <div class="app-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <h2>🏥 CareTrack</h2>
+        <span>Medical Records System</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <strong id="user-name">User</strong>
+          <small id="user-role">Role</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><span class="icon">📊</span> Dashboard</a>
+        <a href="doctors.html" class="admin-only"><span class="icon">👨‍⚕️</span> Doctors</a>
+        <a href="patients.html"><span class="icon">🧑‍🤝‍🧑</span> Patients</a>
+        <a href="diagnoses.html"><span class="icon">📋</span> Diagnoses</a>
+      </nav>
+      <div class="sidebar-logout">
+        <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-content">
+
+      <!-- Orqaga qaytish tugmasi -->
+      <div style="margin-bottom:20px">
+        <button class="btn btn-edit" onclick="history.back()">← Orqaga</button>
+      </div>
+
+      <!-- Yuklanayotgan holat -->
+      <div id="loading-state" class="loading">Yuklanmoqda…</div>
+
+      <!-- Profil ma'lumotlari (boshlang'ich holda yashirin) -->
+      <div id="profile-content" style="display:none">
+
+        <div class="page-header">
+          <div>
+            <h1 id="profile-name">Patient nomi</h1>
+            <p>Patient profili va tibbiy tarixi</p>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+
+          <!-- Chap: Patient ma'lumotlari -->
+          <div>
+            <!-- Patient info karti -->
+            <div class="profile-card-info">
+              <div class="profile-avatar" id="profile-avatar">👤</div>
+              <h2 id="profile-fullname">—</h2>
+              <div class="profile-meta">
+                <div class="profile-meta-row">
+                  <span>Yosh</span>
+                  <span id="profile-age">—</span>
+                </div>
+                <div class="profile-meta-row">
+                  <span>Jins</span>
+                  <span id="profile-gender">—</span>
+                </div>
+                <div class="profile-meta-row">
+                  <span>Telefon</span>
+                  <span id="profile-phone">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor ma'lumotlari karti -->
+            <div class="card" style="margin-top:20px">
+              <h3 style="font-size:15px;margin-bottom:14px;color:var(--text-mid)">
+                👨‍⚕️ Biriktirilgan Doctor
+              </h3>
+              <div id="doctor-info">
+                <div class="loading">Yuklanmoqda…</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- O'ng: Diagnosislar -->
+          <div>
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                <h3 style="font-size:17px">📋 Diagnosislar tarixi</h3>
+                <span id="diagnosis-count" class="badge badge-medium">0 ta</span>
+              </div>
+
+              <div id="diagnoses-list">
+                <div class="loading">Yuklanmoqda…</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Topilmadi holati -->
+      <div id="not-found" style="display:none">
+        <div class="empty-state" style="padding:80px 20px">
+          <div class="empty-icon">❓</div>
+          <p>Patient topilmadi</p>
+          <br>
+          <a href="patients.html">
+            <button class="btn btn-primary">Patients sahifasiga qaytish</button>
+          </a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+
+</body>
+</html>

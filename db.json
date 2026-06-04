@@ -1,0 +1,283 @@
+{
+  "doctors": [
+    {
+      "id": "d1",
+      "fullName": "Dr. Sardor Yusupov",
+      "speciality": "Cardiologist",
+      "department": "Cardiology",
+      "phone": "+998 90 123 4567"
+    },
+    {
+      "id": "d2",
+      "fullName": "Dr. Nilufar Karimova",
+      "speciality": "Neurologist",
+      "department": "Neurology",
+      "phone": "+998 91 234 5678"
+    },
+    {
+      "id": "d3",
+      "fullName": "Dr. Bobur Toshmatov",
+      "speciality": "Pediatrician",
+      "department": "Pediatrics",
+      "phone": "+998 93 345 6789"
+    },
+    {
+      "id": "d4",
+      "fullName": "Dr. Zulfiya Rahimova",
+      "speciality": "Dermatologist",
+      "department": "Dermatology",
+      "phone": "+998 94 456 7890"
+    },
+    {
+      "id": "d5",
+      "fullName": "Dr. Jasur Mirzayev",
+      "speciality": "Orthopedist",
+      "department": "Orthopedics",
+      "phone": "+998 95 567 8901"
+    }
+  ],
+  "patients": [
+    {
+      "id": "p1",
+      "fullName": "Akbar Xolmatov",
+      "age": 45,
+      "gender": "Male",
+      "phone": "+998 90 111 2233",
+      "doctorId": "d1"
+    },
+    {
+      "id": "p2",
+      "fullName": "Malika Sobirov",
+      "age": 32,
+      "gender": "Female",
+      "phone": "+998 91 222 3344",
+      "doctorId": "d1"
+    },
+    {
+      "id": "p3",
+      "fullName": "Nodir Ergashev",
+      "age": 58,
+      "gender": "Male",
+      "phone": "+998 93 333 4455",
+      "doctorId": "d2"
+    },
+    {
+      "id": "p4",
+      "fullName": "Gulnora Abdullayeva",
+      "age": 27,
+      "gender": "Female",
+      "phone": "+998 94 444 5566",
+      "doctorId": "d2"
+    },
+    {
+      "id": "p5",
+      "fullName": "Sherzod Nazarov",
+      "age": 8,
+      "gender": "Male",
+      "phone": "+998 95 555 6677",
+      "doctorId": "d3"
+    },
+    {
+      "id": "p6",
+      "fullName": "Dilnoza Qodirov",
+      "age": 12,
+      "gender": "Female",
+      "phone": "+998 90 666 7788",
+      "doctorId": "d3"
+    },
+    {
+      "id": "p7",
+      "fullName": "Firdavs Tursunov",
+      "age": 38,
+      "gender": "Male",
+      "phone": "+998 91 777 8899",
+      "doctorId": "d4"
+    },
+    {
+      "id": "p8",
+      "fullName": "Shahnoza Yusupova",
+      "age": 22,
+      "gender": "Female",
+      "phone": "+998 93 888 9900",
+      "doctorId": "d4"
+    },
+    {
+      "id": "p9",
+      "fullName": "Ulugbek Hasanov",
+      "age": 55,
+      "gender": "Male",
+      "phone": "+998 94 999 0011",
+      "doctorId": "d5"
+    },
+    {
+      "id": "p10",
+      "fullName": "Kamola Razzaqova",
+      "age": 41,
+      "gender": "Female",
+      "phone": "+998 95 000 1122",
+      "doctorId": "d5"
+    }
+  ],
+  "diagnoses": [
+    {
+      "id": "dg1",
+      "patientId": "p1",
+      "icdCode": "I10",
+      "description": "Essential (primary) hypertension",
+      "severity": "High",
+      "date": "2024-01-15"
+    },
+    {
+      "id": "dg2",
+      "patientId": "p1",
+      "icdCode": "I25.1",
+      "description": "Atherosclerotic heart disease of native coronary artery",
+      "severity": "Critical",
+      "date": "2024-02-10"
+    },
+    {
+      "id": "dg3",
+      "patientId": "p2",
+      "icdCode": "I20.9",
+      "description": "Angina pectoris, unspecified",
+      "severity": "Medium",
+      "date": "2024-01-20"
+    },
+    {
+      "id": "dg4",
+      "patientId": "p3",
+      "icdCode": "G43.9",
+      "description": "Migraine, unspecified",
+      "severity": "Medium",
+      "date": "2024-03-05"
+    },
+    {
+      "id": "dg5",
+      "patientId": "p3",
+      "icdCode": "G40.9",
+      "description": "Epilepsy, unspecified",
+      "severity": "High",
+      "date": "2024-03-18"
+    },
+    {
+      "id": "dg6",
+      "patientId": "p4",
+      "icdCode": "G35",
+      "description": "Multiple sclerosis",
+      "severity": "High",
+      "date": "2024-02-22"
+    },
+    {
+      "id": "dg7",
+      "patientId": "p5",
+      "icdCode": "J06.9",
+      "description": "Acute upper respiratory infection, unspecified",
+      "severity": "Low",
+      "date": "2024-04-01"
+    },
+    {
+      "id": "dg8",
+      "patientId": "p5",
+      "icdCode": "J45.9",
+      "description": "Asthma, unspecified",
+      "severity": "Medium",
+      "date": "2024-04-10"
+    },
+    {
+      "id": "dg9",
+      "patientId": "p6",
+      "icdCode": "L30.9",
+      "description": "Dermatitis, unspecified",
+      "severity": "Low",
+      "date": "2024-03-25"
+    },
+    {
+      "id": "dg10",
+      "patientId": "p7",
+      "icdCode": "L40.0",
+      "description": "Psoriasis vulgaris",
+      "severity": "Medium",
+      "date": "2024-02-14"
+    },
+    {
+      "id": "dg11",
+      "patientId": "p7",
+      "icdCode": "L20.9",
+      "description": "Atopic dermatitis, unspecified",
+      "severity": "Low",
+      "date": "2024-03-01"
+    },
+    {
+      "id": "dg12",
+      "patientId": "p8",
+      "icdCode": "L50.0",
+      "description": "Allergic urticaria",
+      "severity": "Low",
+      "date": "2024-04-05"
+    },
+    {
+      "id": "dg13",
+      "patientId": "p9",
+      "icdCode": "M54.5",
+      "description": "Low back pain",
+      "severity": "Medium",
+      "date": "2024-01-30"
+    },
+    {
+      "id": "dg14",
+      "patientId": "p9",
+      "icdCode": "M17.1",
+      "description": "Primary gonarthrosis, unilateral",
+      "severity": "High",
+      "date": "2024-02-28"
+    },
+    {
+      "id": "dg15",
+      "patientId": "p10",
+      "icdCode": "M79.3",
+      "description": "Panniculitis, unspecified",
+      "severity": "Low",
+      "date": "2024-03-12"
+    },
+    {
+      "id": "dg16",
+      "patientId": "p10",
+      "icdCode": "M06.9",
+      "description": "Rheumatoid arthritis, unspecified",
+      "severity": "High",
+      "date": "2024-04-15"
+    },
+    {
+      "id": "dg17",
+      "patientId": "p2",
+      "icdCode": "I50.9",
+      "description": "Heart failure, unspecified",
+      "severity": "Critical",
+      "date": "2024-04-20"
+    },
+    {
+      "id": "dg18",
+      "patientId": "p4",
+      "icdCode": "G47.0",
+      "description": "Insomnia, unspecified",
+      "severity": "Low",
+      "date": "2024-04-25"
+    },
+    {
+      "id": "dg19",
+      "patientId": "p6",
+      "icdCode": "J30.1",
+      "description": "Allergic rhinitis due to pollen",
+      "severity": "Low",
+      "date": "2024-05-01"
+    },
+    {
+      "id": "dg20",
+      "patientId": "p8",
+      "icdCode": "L70.0",
+      "description": "Acne vulgaris",
+      "severity": "Low",
+      "date": "2024-05-05"
+    }
+  ]
+}

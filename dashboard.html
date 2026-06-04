@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – CareTrack Clinic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Mobile hamburger tugmasi -->
+  <button class="hamburger" id="hamburger-btn">☰</button>
+
+  <div class="app-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <h2>🏥 CareTrack</h2>
+        <span>Medical Records System</span>
+      </div>
+
+      <!-- Foydalanuvchi ma'lumotlari -->
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <strong id="user-name">User</strong>
+          <small id="user-role">Role</small>
+        </div>
+      </div>
+
+      <!-- Navigatsiya havolalar -->
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><span class="icon">📊</span> Dashboard</a>
+        <a href="doctors.html" class="admin-only"><span class="icon">👨‍⚕️</span> Doctors</a>
+        <a href="patients.html"><span class="icon">🧑‍🤝‍🧑</span> Patients</a>
+        <a href="diagnoses.html"><span class="icon">📋</span> Diagnoses</a>
+      </nav>
+
+      <!-- Logout -->
+      <div class="sidebar-logout">
+        <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>CareTrack Clinic umumiy ko'rinishi</p>
+        </div>
+      </div>
+
+      <!-- Stat kartalar -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">👨‍⚕️</div>
+          <div class="stat-info">
+            <h3 id="total-doctors">—</h3>
+            <p>Jami Doctorlar</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">🧑‍🤝‍🧑</div>
+          <div class="stat-info">
+            <h3 id="total-patients">—</h3>
+            <p>Jami Patientlar</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">📋</div>
+          <div class="stat-info">
+            <h3 id="total-diagnoses">—</h3>
+            <p>Jami Diagnosislar</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- So'nggi patientlar -->
+      <div class="recent-section">
+        <h2>So'nggi Patientlar</h2>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ism Familiya</th>
+                  <th>Yosh</th>
+                  <th>Jins</th>
+                  <th>Telefon</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="recent-patients-body">
+                <tr><td colspan="5" class="loading">Yuklanmoqda…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- So'nggi diagnosislar -->
+      <div class="recent-section">
+        <h2>So'nggi Diagnosislar</h2>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ICD Kod</th>
+                  <th>Tavsif</th>
+                  <th>Og'irlik</th>
+                  <th>Sana</th>
+                </tr>
+              </thead>
+              <tbody id="recent-diagnoses-body">
+                <tr><td colspan="4" class="loading">Yuklanmoqda…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

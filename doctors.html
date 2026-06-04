@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctors – CareTrack Clinic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn">☰</button>
+
+  <div class="app-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <h2>🏥 CareTrack</h2>
+        <span>Medical Records System</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <strong id="user-name">User</strong>
+          <small id="user-role">Role</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><span class="icon">📊</span> Dashboard</a>
+        <a href="doctors.html" class="admin-only"><span class="icon">👨‍⚕️</span> Doctors</a>
+        <a href="patients.html"><span class="icon">🧑‍🤝‍🧑</span> Patients</a>
+        <a href="diagnoses.html"><span class="icon">📋</span> Diagnoses</a>
+      </nav>
+      <div class="sidebar-logout">
+        <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1>👨‍⚕️ Doctors</h1>
+          <p>Klinikadagi barcha shifokorlar</p>
+        </div>
+        <!-- Faqat admin ko'radi -->
+        <button class="btn btn-primary admin-only" onclick="openAddModal()">
+          ➕ Yangi Doctor
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Ism, mutaxassislik yoki bo'lim bo'yicha qidirish…"
+            oninput="filterDoctors()"
+          />
+        </div>
+      </div>
+
+      <!-- Jadval -->
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ism Familiya</th>
+                <th>Mutaxassislik</th>
+                <th>Bo'lim</th>
+                <th>Telefon</th>
+                <th class="admin-only">Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="doctors-tbody">
+              <tr><td colspan="6" class="loading">Yuklanmoqda…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== ADD / EDIT MODAL ===== -->
+  <div class="modal-overlay" id="doctor-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Doctor qo'shish</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Yashirin ID (tahrirlashda ishlatiladi) -->
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-group">
+          <label>Ism Familiya *</label>
+          <input type="text" id="f-fullName" placeholder="masalan: Dr. Ali Karimov" />
+        </div>
+        <div class="form-group">
+          <label>Mutaxassislik *</label>
+          <input type="text" id="f-speciality" placeholder="masalan: Cardiologist" />
+        </div>
+        <div class="form-group">
+          <label>Bo'lim *</label>
+          <input type="text" id="f-department" placeholder="masalan: Cardiology" />
+        </div>
+        <div class="form-group">
+          <label>Telefon *</label>
+          <input type="text" id="f-phone" placeholder="+998 90 123 4567" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-edit" onclick="closeModal()">Bekor qilish</button>
+        <button class="btn btn-primary" onclick="saveDoctor()">💾 Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- O'chirish modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>O'chirishni tasdiqlang</h3>
+        <button class="modal-close" onclick="closeDeleteModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Bu doctorni o'chirmoqchimisiz? Bu amalni ortga qaytarib bo'lmaydi.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-edit" onclick="closeDeleteModal()">Bekor qilish</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">🗑 O'chirish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/doctors.js"></script>
+
+</body>
+</html>

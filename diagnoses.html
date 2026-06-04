@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnoses – CareTrack Clinic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <button class="hamburger" id="hamburger-btn">☰</button>
+
+  <div class="app-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <h2>🏥 CareTrack</h2>
+        <span>Medical Records System</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <strong id="user-name">User</strong>
+          <small id="user-role">Role</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><span class="icon">📊</span> Dashboard</a>
+        <a href="doctors.html" class="admin-only"><span class="icon">👨‍⚕️</span> Doctors</a>
+        <a href="patients.html"><span class="icon">🧑‍🤝‍🧑</span> Patients</a>
+        <a href="diagnoses.html"><span class="icon">📋</span> Diagnoses</a>
+      </nav>
+      <div class="sidebar-logout">
+        <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1>📋 Diagnoses</h1>
+          <p>Barcha tibbiy tashxislar</p>
+        </div>
+        <button class="btn btn-primary admin-only" onclick="openAddModal()">
+          ➕ Yangi Diagnosis
+        </button>
+      </div>
+
+      <!-- Search + Filters -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="ICD kod yoki tavsif bo'yicha qidirish…"
+            oninput="filterDiagnoses()"
+          />
+        </div>
+
+        <!-- Severity filter -->
+        <select class="filter-select" id="severity-filter" onchange="filterDiagnoses()">
+          <option value="">Barcha og'irliklar</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+
+        <!-- Date filter -->
+        <input
+          type="date"
+          class="filter-select"
+          id="date-filter"
+          onchange="filterDiagnoses()"
+          title="Sana bo'yicha filter"
+        />
+
+        <!-- Filterni tozalash -->
+        <button class="btn btn-edit" onclick="clearFilters()">🔄 Tozalash</button>
+      </div>
+
+      <!-- Jadval -->
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Patient</th>
+                <th>ICD Kod</th>
+                <th>Tavsif</th>
+                <th>Og'irlik</th>
+                <th>Sana</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="diagnoses-tbody">
+              <tr><td colspan="7" class="loading">Yuklanmoqda…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== ADD / EDIT MODAL ===== -->
+  <div class="modal-overlay" id="diagnosis-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Diagnosis qo'shish</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-group">
+          <label>Patient *</label>
+          <select id="f-patientId">
+            <option value="">— Patient tanlang —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ICD Kod *</label>
+          <input type="text" id="f-icdCode" placeholder="masalan: I10, G43.9" />
+        </div>
+        <div class="form-group">
+          <label>Tavsif *</label>
+          <textarea id="f-description" placeholder="Diagnosis tavsifi…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Og'irlik darajasi *</label>
+          <select id="f-severity">
+            <option value="">— Tanlang —</option>
+            <option value="Low">Low – Engil</option>
+            <option value="Medium">Medium – O'rta</option>
+            <option value="High">High – Og'ir</option>
+            <option value="Critical">Critical – Kritik</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sana *</label>
+          <input type="date" id="f-date" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-edit" onclick="closeModal()">Bekor qilish</button>
+        <button class="btn btn-primary" onclick="saveDiagnosis()">💾 Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- O'chirish modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>O'chirishni tasdiqlang</h3>
+        <button class="modal-close" onclick="closeDeleteModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Bu diagnosisni o'chirmoqchimisiz?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-edit" onclick="closeDeleteModal()">Bekor qilish</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">🗑 O'chirish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/diagnoses.js"></script>
+
+</body>
+</html>
